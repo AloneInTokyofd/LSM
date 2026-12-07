@@ -1470,6 +1470,8 @@ class Handler(BaseHTTPRequestHandler):
                  '/static/conversation.js': ('conversation.js', 'text/javascript; charset=utf-8'),
                  '/static/phone.js': ('phone.js', 'text/javascript; charset=utf-8'),
                  '/static/studio.js': ('studio.js', 'text/javascript; charset=utf-8'),
+                 '/static/sign-demo.js': ('sign-demo.js', 'text/javascript; charset=utf-8'),
+                 '/static/sign-demo.json': ('sign-demo.json', 'application/json; charset=utf-8'),
                  '/static/phrases.js': ('phrases.js', 'text/javascript; charset=utf-8'),
                  '/static/vocabulary.js': ('vocabulary.js', 'text/javascript; charset=utf-8'),
                  '/static/transcript.js': ('transcript.js', 'text/javascript; charset=utf-8'),

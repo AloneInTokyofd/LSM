@@ -2763,3 +2763,72 @@ html[data-reduce-motion="true"] *::after { transition:none !important; }
   color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); pointer-events: none; }
 .synthetic-recorder-live { position: absolute; top: 10px; left: 10px; background: #c0392b; color: #fff;
   font-size: 11px; padding: 3px 8px; letter-spacing: .08em; }
+
+/* Playback remains separate from the camera and the active language profile. */
+.sign-demo:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 36px);
+  align-items: start;
+}
+body:has(#view-sign-demo:not([hidden])) .profile-context { display: none; }
+.sign-demo-stage {
+  background: var(--visor);
+  color: var(--rail-ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sign-demo-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ffffff26;
+}
+.sign-demo-caption strong { font-size: 1.4rem; }
+.sign-demo-caption span { font-size: .85rem; }
+.sign-demo-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-image: radial-gradient(#ffffff26 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+.sign-demo-playback, .sign-demo-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sign-demo-playback { padding: 12px; border-top: 1px solid #ffffff26; }
+.sign-demo-playback label { display: flex; gap: 8px; align-items: center; }
+.sign-demo-playback button, .sign-demo-playback select {
+  background: var(--surface);
+  color: var(--ink);
+}
+.sign-demo-playback .primary { background: var(--signal); color: #202733; }
+.sign-demo-scrub { flex: 1 0 100%; }
+.sign-demo-scrub input { flex: 1; width: 100%; accent-color: var(--signal); }
+.sign-demo-panel h2 { margin: 0 0 12px; }
+.sign-demo-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.sign-demo-letters button { min-height: 44px; padding: 6px; }
+.sign-demo-letters button[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.sign-demo-form { margin-top: 6px; }
+.sign-demo-form input { flex: 1 1 130px; min-width: 0; }
+#demo-status:empty { display: none; }
+#demo-vocabulary { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 760px) {
+  .sign-demo:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}

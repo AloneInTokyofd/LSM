@@ -58,6 +58,7 @@ const ADMIN_VIEWS = new Set(['dataset', 'training', 'deletreo', 'synthetic']);
 const headings = {
   home: ['ESTUDIO', 'Resumen del estudio', 'Estado del modelo activo.'],
   recognition: ['CÁMARA', 'Probar modelo', 'Realiza una seña del vocabulario entrenado.'],
+  'sign-demo': ['LSM', 'Hacer señas', 'Elige una seña o escribe texto para que el avatar lo deletree.'],
   conversation: ['COMUNICACIÓN', 'Sala de conversación', 'Intercambia mensajes escritos y señas desde dos dispositivos.'],
   deletreo: ['EXPERIMENTAL', 'Deletreo', 'Combina letras confirmadas para escribir palabras en español.'],
   dataset: ['EJEMPLOS', 'Dataset', 'Graba, nombra y revisa las tomas de cada seña.'],
@@ -68,6 +69,7 @@ const headings = {
 const labelsByView = {
   home: 'Inicio',
   recognition: 'Probar modelo',
+  'sign-demo': 'Hacer señas',
   conversation: 'Conversación',
   deletreo: 'Deletreo',
   dataset: 'Dataset',
@@ -167,6 +169,7 @@ async function navigateStudio(view) {
   if (state) render();
   if (view === 'training' && state) await loadVersions();
   if (view === 'synthetic' && typeof syntheticOpen === 'function') syntheticOpen();
+  window.dispatchEvent(new CustomEvent('sena:view', {detail: view}));
 }
 const spellingWords = [
   'HOLA', 'ADIÓS', 'GRACIAS', 'SÍ', 'NO', 'BIEN', 'AGUA', 'COMIDA', 'AYUDA',
