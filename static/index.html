@@ -193,21 +193,27 @@
               </div>
             </div>
             <div class="sign-demo-panel">
-              <h2>Abecedario en LSM</h2>
-              <div id="demo-letters" class="sign-demo-letters" role="group" aria-label="Letras disponibles"></div>
-              <form id="demo-spell">
-                <label for="demo-text">Escribe para deletrear</label>
+              <h2>Frases en LSM</h2>
+              <form id="demo-phrase">
+                <label for="demo-text">Escribe palabras o expresiones</label>
                 <div class="sign-demo-form">
-                  <input id="demo-text" maxlength="60" placeholder="Ej. Hola" autocomplete="off" required />
-                  <button type="submit" class="secondary" id="demo-submit" disabled>Deletrear</button>
+                  <input id="demo-text" maxlength="120" placeholder="Ej. Hola, yo quiero comer" autocomplete="off" required aria-describedby="demo-help" />
+                  <button type="submit" class="primary" id="demo-submit" disabled>Mostrar señas</button>
                 </div>
+                <p class="help" id="demo-help">Reproduce expresiones grabadas o combina señas del vocabulario en el orden escrito.</p>
               </form>
               <p id="demo-status" role="status">Cargando demostraciones…</p>
-              <p id="demo-source" class="help" hidden></p>
+              <ol id="demo-sequence" class="sign-demo-sequence" aria-label="Señas de la frase" hidden></ol>
+              <div id="demo-examples" class="sign-demo-choices" role="group" aria-label="Frases de ejemplo"></div>
               <div id="demo-extra" hidden>
-                <h2>Otras señas</h2>
-                <div id="demo-vocabulary"></div>
+                <h2>Vocabulario disponible</h2>
+                <div id="demo-vocabulary" class="sign-demo-choices"></div>
               </div>
+              <details id="demo-alphabet">
+                <summary>Abecedario en LSM</summary>
+                <div id="demo-letters" class="sign-demo-letters" role="group" aria-label="Letras disponibles"></div>
+              </details>
+              <p id="demo-source" class="help" hidden></p>
             </div>
           </section>
           <section id="view-recognition" class="view" hidden>

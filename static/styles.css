@@ -2828,7 +2828,24 @@ body:has(#view-sign-demo:not([hidden])) .profile-context { display: none; }
 .sign-demo-form { margin-top: 6px; }
 .sign-demo-form input { flex: 1 1 130px; min-width: 0; }
 #demo-status:empty { display: none; }
-#demo-vocabulary { display: flex; flex-wrap: wrap; gap: 6px; }
+.sign-demo-choices, .sign-demo-sequence:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sign-demo-choices { margin: 12px 0 18px; }
+.sign-demo-sequence {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.sign-demo-sequence [aria-current="step"],
+.sign-demo-choices [aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+#demo-alphabet .sign-demo-letters { margin-top: 12px; }
 @media (max-width: 760px) {
   .sign-demo:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }

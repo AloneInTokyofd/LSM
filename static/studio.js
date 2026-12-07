@@ -58,7 +58,7 @@ const ADMIN_VIEWS = new Set(['dataset', 'training', 'deletreo', 'synthetic']);
 const headings = {
   home: ['ESTUDIO', 'Resumen del estudio', 'Estado del modelo activo.'],
   recognition: ['CÁMARA', 'Probar modelo', 'Realiza una seña del vocabulario entrenado.'],
-  'sign-demo': ['LSM', 'Hacer señas', 'Elige una seña o escribe texto para que el avatar lo deletree.'],
+  'sign-demo': ['LSM', 'Hacer señas', 'Escribe una frase para que el avatar muestre las señas disponibles.'],
   conversation: ['COMUNICACIÓN', 'Sala de conversación', 'Intercambia mensajes escritos y señas desde dos dispositivos.'],
   deletreo: ['EXPERIMENTAL', 'Deletreo', 'Combina letras confirmadas para escribir palabras en español.'],
   dataset: ['EJEMPLOS', 'Dataset', 'Graba, nombra y revisa las tomas de cada seña.'],
