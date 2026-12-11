@@ -57,7 +57,7 @@ test('sin reglas sigue funcionando y no inventa texto', () => {
 });
 
 test('frase de la presentación: HOLA NOSOTROS L-I-A Y ESTO PARA USTEDES', () => {
-  const full = 'Hola, somos LIA y esto es para ustedes.';
+  const full = 'Hola, nosotros somos LIA. Esto es para ustedes.';
   assert.equal(say('Hola', 'Nosotros', 'L', 'I', 'A', 'Y', 'Esto', 'Para', 'Ustedes'), full);
   assert.equal(say('hola', 'nosotros', 'l', 'i', 'a', 'y', 'esto', 'para', 'ustedes'), full);
   assert.equal(say('Hola', 'Nosotros', 'L', 'I', 'A', 'Esto', 'Para', 'Ustedes'), full);

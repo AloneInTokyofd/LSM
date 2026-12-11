@@ -155,7 +155,7 @@ PHRASE_RULES = [
 # con las señas tal cual llegan (las letras sin unir), así que L, I, A
 # deletreadas se escriben «LIA». Una regla que empieza o termina en letra solo
 # aplica si el deletreo no sigue: «L I A N A» sigue siendo «Liana».
-TARGET_PHRASE = 'Hola, somos LIA y esto es para ustedes'
+TARGET_PHRASE = 'Hola, nosotros somos LIA. Esto es para ustedes'
 TARGET_GLOSS = ['Hola', 'Nosotros', 'L', 'I', 'A', 'Y', 'Esto', 'Para', 'Ustedes']
 SEQUENCE_RULES = [
     {'signs': TARGET_GLOSS, 'text': TARGET_PHRASE},

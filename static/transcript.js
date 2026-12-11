@@ -39,14 +39,16 @@ function transcriptAddSign(sign, confidence) {
   renderTranscript();
 }
 
-function transcriptFinish() {
+function transcriptFinish(exactText) {
   if (!transcript.current.length) return;
   const signs = transcript.current;
-  const text = transcriptBook().compose(signs);
+  const isPresentation = typeof exactText === 'string';
+  const text = isPresentation ? exactText : transcriptBook().compose(signs);
   transcript.current = [];
   if (!text) return renderTranscript();
   transcript.sentences.push({ text, signs: signs.map((s) => s.text), start: signs[0].time, end: signs.at(-1).time });
-  if ($('transcript-voice').value === 'sentence' && typeof automaticSpeech !== 'undefined')
+  const voiceMode = $('transcript-voice').value;
+  if ((voiceMode === 'sentence' || (isPresentation && voiceMode === 'sign')) && typeof automaticSpeech !== 'undefined')
     automaticSpeech.enqueue(text, profile()?.locale || 'es-MX');
   if (typeof publishRecognizedSign === 'function') void publishRecognizedSign(text, null);
   renderTranscript();

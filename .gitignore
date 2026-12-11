@@ -130,3 +130,6 @@ web_data/trash/
 # Índice local de metadatos (caché para arrancar rápido; se regenera solo)
 models/*/.metadata_index.json
 models/*/.metadata_index.json.tmp
+
+# Referencia entrenada para la presentación de LIA
+!models/lia_presentation.npz

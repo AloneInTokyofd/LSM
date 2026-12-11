@@ -433,7 +433,7 @@ def build(version=None):
     out.append('ORDEN EN LSM: ' + ' · '.join(TARGET_GLOSS[:2]) + ' · ' + '-'.join(TARGET_GLOSS[2:5])
                + ' · ' + ' · '.join(TARGET_GLOSS[5:]))
     out.append('En LSM «somos» y «es» no se señan aparte. Al reconocer esas señas en ese orden, la app')
-    out.append('escribe y dice: «Hola, somos LIA y esto es para ustedes.»')
+    out.append('escribe y dice: «Hola, nosotros somos LIA. Esto es para ustedes.»')
     out.append('')
     widths = []
     for title, gloss in sections + [('2. EJEMPLO DE MATEMÁTICAS (lo que ve el alumno y su respuesta)', MATH_GLOSS + [MATH_ANSWER])]:

@@ -932,8 +932,10 @@ async function sendFrame(mark, failures = 0, waitingSince = null) {
       // Un ejercicio de Matemáticas espera un número: el servidor usa el modelo de números.
       math: typeof mathReadingActive === 'function' && mathReadingActive(),
     };
+    payload.lia_presentation = typeof currentView !== 'undefined' && currentView === 'translator'
+      && payload.mode === 'test' && $('lia-presentation-mode')?.checked === true;
     // Celulares y equipos modestos: la mano se detecta aquí y solo viajan los puntos.
-    const local = mode === 'test' && !$('snapshot-mode').checked && typeof SenaLocalTracker !== 'undefined'
+    const local = !payload.lia_presentation && mode === 'test' && !$('snapshot-mode').checked && typeof SenaLocalTracker !== 'undefined'
       && SenaLocalTracker.wanted() ? await localTrackingFrame(canvas) : null;
     if (local) {
       payload.points = local.points;
@@ -1081,7 +1083,7 @@ function showPrediction(result) {
     return;
   }
   if (result.phase === 'tracking-gap') return;
-  if (typeof handleAccessibleSpeech === 'function') handleAccessibleSpeech(result);
+  if (!result.lia_presentation && typeof handleAccessibleSpeech === 'function') handleAccessibleSpeech(result);
   const trial = $('expected-label').value;
   if (trial && !result.inference_skipped && (result.rejection_code || result.candidate)) {
     const proposed = result.alternatives?.[0]?.text || result.candidate?.text || '—';
@@ -1101,9 +1103,9 @@ function showPrediction(result) {
   const adminView = typeof state !== 'undefined' && state?.user?.studio_admin;
   renderAlternatives(adminView ? (result.alternatives || []) : []);
   const visibleProposal = result.candidate || result.confirmed;
-  $('confidence').textContent = visibleProposal ? `${(100 * result.confidence).toFixed(1)}%` : '—';
-  $('confidence-progress').value = visibleProposal ? 100 * result.confidence : 0;
-  $('stability').textContent = `${result.stability} / ${result.stability_required || 5} confirmaciones estables`;
+  $('confidence').textContent = visibleProposal && !result.lia_presentation ? `${(100 * result.confidence).toFixed(1)}%` : '—';
+  $('confidence-progress').value = visibleProposal && !result.lia_presentation ? 100 * result.confidence : 0;
+  $('stability').textContent = result.lia_presentation ? 'Ensayo de la frase completa' : `${result.stability} / ${result.stability_required || 5} confirmaciones estables`;
   // Sin coincidencia clara se dice «Seña no encontrada», nunca la seña más
   // parecida. Se espera ≈1 s (8 ventanas seguidas): a mitad de una seña es
   // normal que algunas ventanas aún no coincidan.
@@ -1151,7 +1153,13 @@ function showPrediction(result) {
     const speakEachSign = typeof transcriptSpeaksEachSign !== 'function' || transcriptSpeaksEachSign();
     if ('speechSynthesis' in window && speakEachSign && typeof handleAccessibleSpeech !== 'function') speak();
     // Las respuestas de Matemáticas no se agregan a la conversación.
-    if (result.math) { /* solo el ejercicio */ }
+    if (result.lia_presentation) {
+      if (typeof transcriptAddSign === 'function' && typeof transcriptFinish === 'function') {
+        transcriptFinish();
+        transcriptAddSign(result.confirmed, null);
+        transcriptFinish(result.confirmed.text);
+      }
+    } else if (result.math) { /* solo el ejercicio */ }
     else if (typeof transcriptAddSign === 'function') transcriptAddSign(result.confirmed, result.confirmed_confidence ?? result.confidence);
     else if (typeof publishRecognizedSign === 'function') void publishRecognizedSign(result.confirmed.text, result.confirmed_confidence ?? result.confidence);
     renderHistory();

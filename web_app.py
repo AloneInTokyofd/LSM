@@ -407,6 +407,7 @@ class Session:
     # Vacía la secuencia y sus votos de reconocimiento sin cerrar la cámara ni borrar tomas guardadas.
     def reset(self):
         # Las frases guardan 1 de cada «stride» fotogramas: el buffer cubre el mismo tiempo.
+        self.lia_presentation = None
         self.stride = frame_stride(self.language)
         self.frames = deque(maxlen=(SEQUENCE_LENGTH + SEQUENCE_LENGTH//2) * self.stride)
         self.frame_times = deque(maxlen=self.frames.maxlen)
@@ -1487,11 +1488,24 @@ class Runtime:
             return output
         if payload.get('mode') != 'test':
             return output
+        if payload.get('lia_presentation') is True:
+            return self.recognize(session, points, hands, quality, output, now, payload,
+                                  image_aspect=image.shape[1] / image.shape[0])
         return self.recognize(session, points, hands, quality, output, now, payload)
 
     # Reconoce a partir de los puntos de un fotograma: buffer, modelo, filtros y estabilidad.
     # Separado de la cámara para poder reproducir tomas grabadas y medir la confirmación.
-    def recognize(self, session, points, hands, quality, output, now, payload):
+    def recognize(self, session, points, hands, quality, output, now, payload, image_aspect=None):
+        if payload.get('lia_presentation') is True and session.language == 'lsm' and image_aspect:
+            from lia_presentation import Presentation
+            if session.lia_presentation is None:
+                session.reset()
+                session.lia_presentation = Presentation()
+            result = session.lia_presentation.step(points, now, image_aspect)
+            output.update(lia_presentation=True, **result)
+            return output
+        if session.lia_presentation is not None:
+            session.reset()
         started = time.perf_counter()
         math_bundle = None
         if payload.get('math') is True:
