@@ -43,5 +43,18 @@ class RepeatedWindowTest(unittest.TestCase):
         self.assertEqual(tiled[-12:, 366].astype(int).tolist(), list(range(18, 30)))
 
 
+
+class PresentationVocabularyTest(unittest.TestCase):
+    def test_only_phrase_signs_can_win(self):
+        from web_app import restrict, vocabulary_mask
+        meta = {'labels': [{'text': t} for t in ('Hola', 'S', 'Esto', 'Gracias')]}
+        mask = vocabulary_mask(meta, ['hola', 'Esto'])
+        self.assertEqual(mask.tolist(), [True, False, True, False])
+        probs = restrict(np.array([.2, .5, .2, .1], np.float32), mask)
+        self.assertAlmostEqual(float(probs.sum()), 1., places=5)
+        self.assertEqual(int(probs.argmax()) in (0, 2), True)
+        self.assertEqual(float(probs[1]), 0.)
+        self.assertIsNone(vocabulary_mask(meta, None))
+        self.assertIsNone(vocabulary_mask(meta, ['Nada']))
 if __name__ == '__main__':
     unittest.main()

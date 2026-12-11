@@ -466,7 +466,9 @@ def build(version=None):
                 '• Luz de frente (no una ventana detrás de ti) y ropa lisa que contraste con tus manos.',
                 '• En Ajustes: «Cerrar la frase tras una pausa de» → 6 segundos (para que el deletreo L-I-A',
                 '  no parta la frase) y «Leer en voz alta» → «Cada frase completa».',
-                '• Nivel de reconocimiento: Equilibrado.', '']
+                '• Configuración → «Modo de confirmación» → «Presentación LIA». Así la app solo elige entre',
+                '  Hola, Nosotros, L, I, A, Esto, Para y Ustedes y no puede salir otra seña. Para usar la app',
+                '  con todas las señas, regrésalo a «Equilibrado».', '']
     out += ['4. ENSAYO DE LA FRASE COMPLETA', '------------------------------',
             '1) Manos abajo y quietas 1 s. Haz HOLA tal como dice arriba; no hace falta exagerar: en cuanto',
             '   la app lo lee con seguridad durante 0.4 s lo confirma.',
