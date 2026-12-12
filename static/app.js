@@ -1,4 +1,6 @@
 'use strict';
+// Modo «Presentación LIA» (Configuración → Modo de confirmación): señas de la frase.
+const SENA_PRESENTATION_SIGNS = ['Hola', 'Nosotros', 'L', 'I', 'A', 'Esto', 'Para', 'Ustedes'];
 const $ = (id) => document.getElementById(id);
 let state,
   language = 'lsm',
@@ -929,6 +931,8 @@ async function sendFrame(mark, failures = 0, waitingSince = null) {
       // solo añadió «D» equivocadas. Sensible sigue disponible en Configuración.
       sensitive: (localStorage.getItem('sena-confirmation') || 'balanced') === 'sensitive',
       strict: localStorage.getItem('sena-confirmation') === 'strict',
+      // Presentación LIA: el modelo solo elige entre las señas de la frase (Y se omite).
+      vocabulary: localStorage.getItem('sena-confirmation') === 'presentation' ? SENA_PRESENTATION_SIGNS : null,
       // Un ejercicio de Matemáticas espera un número: el servidor usa el modelo de números.
       math: typeof mathReadingActive === 'function' && mathReadingActive(),
     };

@@ -108,6 +108,24 @@ RELEASE_READINGS = int(os.environ.get('SENA_RELEASE_READINGS', '3'))
 HANDS = ((366, 429), (429, 492))
 
 
+def vocabulary_mask(metadata, vocabulary):
+    """Clases permitidas (por texto) para el modo presentación; None si no hay lista."""
+    if not isinstance(vocabulary, list) or not vocabulary:
+        return None
+    wanted = {str(text).strip().casefold() for text in vocabulary[:40] if str(text).strip()}
+    mask = np.array([label['text'].casefold() in wanted for label in metadata['labels']])
+    return mask if mask.any() else None
+
+
+def restrict(probabilities, mask):
+    """Probabilidades solo entre las clases permitidas (las demás quedan en 0)."""
+    if mask is None:
+        return probabilities
+    kept = np.where(mask, np.asarray(probabilities, np.float64), 0.)
+    total = kept.sum()
+    return (kept / total).astype(np.float32) if total > 0 else np.asarray(probabilities)
+
+
 def repeated_window(points, minimum=REPEATED_MIN_FRAMES, gap=2, observed=None):
     """Último tramo con manos de la ventana, repetido ida y vuelta hasta llenarla.
 
@@ -1662,6 +1680,9 @@ class Runtime:
         probs = model_predict(model, sequence[None, ...])[0]
         probs = temperature_probabilities(probs, metadata.get('temperature', 1.))
         probs = apply_vote(sequence, probs, metadata.get('posture_vote'), raw=raw_sequence)
+        # Modo presentación: solo se puede elegir entre las señas de la frase.
+        allowed = vocabulary_mask(metadata, payload.get('vocabulary'))
+        probs = restrict(probs, allowed)
         timings['inference'] = round((time.perf_counter()-stage)*1000, 2)
         stage = time.perf_counter()
         if metadata.get('decision_input') == 'single-window-v1':
@@ -1679,6 +1700,7 @@ class Runtime:
         strict = payload.get('strict') is True
         general = metadata.get('recognition_runtime') == 'general-temporal-v1'
         details = decision_details(raw_sequence, probs, metadata, strict=strict, test_mode=not general)
+        main_reading = (probs, details, raw_sequence)
         timings['decision'] = round((time.perf_counter()-stage)*1000, 2)
         stage = time.perf_counter()
         from recognition_runtime import motion_retry_needed
@@ -1719,6 +1741,10 @@ class Runtime:
             if retry is not None:
                 probs, details = retry
                 output['temporal_window'] = 'repeated'
+        if allowed is not None and not allowed[int(np.argmax(probs))]:
+            # Un reintento propuso una seña fuera de la frase: se queda la lectura normal.
+            probs, details, raw_sequence = main_reading
+            output.pop('temporal_window', None)
         timings['retries'] = round((time.perf_counter()-stage)*1000, 2)
         index = int(np.argmax(probs))
         label = metadata['labels'][index]
@@ -1789,10 +1815,11 @@ class Runtime:
         if pending and decision and label['id'] != pending['label']['id']:
             # Otra seña ya se aceptó: la frase pendiente no se terminó.
             session.pending_phrase = None
-        if decision and label['text'].casefold() in REPEATED_SIGNS and session.stable_label == label['id']:
+        already = session.gesture_confirmed and session.last_confirmed == label['id']
+        if decision and label['text'].casefold() in REPEATED_SIGNS and session.stable_label == label['id'] and not already:
             # Si baja las manos con ≥ RELEASE_READINGS lecturas aceptadas seguidas, se confirma.
             session.release_candidate = {'label': label, 'confidence': confidence, 'count': session.stable_count}
-        elif decision:
+        elif decision or already:
             session.release_candidate = None
         if ready and (switching or (not session.gesture_confirmed and now >= session.cooldown)):
             session.release_candidate = None

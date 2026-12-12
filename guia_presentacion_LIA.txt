@@ -1,6 +1,6 @@
 GUÍA DE ENSAYO — PRESENTACIÓN LIA
 Frase: «Hola, somos LIA y esto es para ustedes»   ·   Ejemplo de matemáticas: «¿Cuánto es 2 + 2?»
-Generada el 2026-12-11 06:12 desde las tomas del Dataset. Modelo: 85997a808a104a7ba74f13a8a9f1d82c.
+Generada el 2026-12-11 09:08 desde las tomas del Dataset. Modelo: 85997a808a104a7ba74f13a8a9f1d82c.
 Cada descripción se midió en los landmarks de las tomas reales (manos, ojos, nariz, boca,
 barbilla, mejillas, frente, hombros, codos y muñecas). «Derecha» e «izquierda» son las tuyas,
 las de quien seña. Si una seña no tiene tomas, la guía lo dice en vez de inventarla.
@@ -198,7 +198,9 @@ escribe y dice: «Hola, somos LIA y esto es para ustedes.»
 • Luz de frente (no una ventana detrás de ti) y ropa lisa que contraste con tus manos.
 • En Ajustes: «Cerrar la frase tras una pausa de» → 6 segundos (para que el deletreo L-I-A
   no parta la frase) y «Leer en voz alta» → «Cada frase completa».
-• Nivel de reconocimiento: Equilibrado.
+• Configuración → «Modo de confirmación» → «Presentación LIA». Así la app solo elige entre
+  Hola, Nosotros, L, I, A, Esto, Para y Ustedes y no puede salir otra seña. Para usar la app
+  con todas las señas, regrésalo a «Equilibrado».
 
 4. ENSAYO DE LA FRASE COMPLETA
 ------------------------------
